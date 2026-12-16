@@ -74,20 +74,18 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
 .brand {{display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 15px; color: {INK}; line-height: 1.25; letter-spacing: -.01em;}}
 .brand img {{width: 36px; height: 36px; flex: none;}}
 .brand small {{display: block; font-weight: 500; color: {MUT}; font-size: 11.5px; letter-spacing: 0; margin-top: 2px;}}
-.st-key-nbox {{gap: 14px !important; align-items: center;}}
+.st-key-nbox {{gap: 16px !important; align-items: center;}}
+.st-key-nbox [data-testid="stElementContainer"]:has(iframe) {{width: auto !important; flex: none !important;}}
+.sep {{width: 1px; height: 18px; background: {LINE}; flex: none;}}
 .st-key-notif_on label {{display: flex; flex-direction: row-reverse; align-items: center; gap: 10px;}}
 .st-key-notif_on label p {{font-size: 13px !important; font-weight: 700; color: {INK}; white-space: nowrap;}}
-.st-key-notif_uji button {{min-height: 0 !important; padding: 0 !important; color: {BIRU} !important;}}
-.st-key-notif_uji button p {{font-size: 12.5px !important; font-weight: 600 !important; white-space: nowrap;}}
-.st-key-notif_uji button:hover {{color: {NAVY} !important; text-decoration: underline;}}
 
 /* ---------- kaki halaman ---------- */
 .kaki {{display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px; font-size: 12.5px; color: {MUT};
   border-top: 1px solid {LINE}; margin-top: 22px; padding-top: 16px; text-align: center;}}
 .kaki a {{color: {BIRU}; font-weight: 600; text-decoration: none;}} .kaki a:hover {{text-decoration: underline;}}
-.live {{width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex: none; animation: siar 1.8s infinite;}}
-.live.off {{background: #f59e0b; animation: none;}}
-@keyframes siar {{0% {{box-shadow: 0 0 0 0 rgba(34,197,94,.6);}} 70% {{box-shadow: 0 0 0 6px rgba(34,197,94,0);}} 100% {{box-shadow: 0 0 0 0 rgba(34,197,94,0);}}}}
+.live {{width: 6px; height: 6px; border-radius: 50%; background: #22c55e; flex: none;}}
+.live.off {{background: #f59e0b;}}
 
 /* ---------- judul dan kartu ---------- */
 .judul {{font-size: 24px; font-weight: 700; color: {INK}; line-height: 1.25; letter-spacing: -.02em;}}
@@ -104,15 +102,13 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
 
 /* ---------- kartu status ---------- */
 .hero {{display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 340px); gap: 26px; align-items: center; padding: 26px 28px;
-  border-radius: 20px; border: 1px solid var(--kg); background: linear-gradient(135deg, var(--km) 0%, #fff 75%); margin-bottom: 20px;}}
-.h-ic {{position: relative; width: 84px; height: 84px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 10px 24px -12px var(--k);}}
-.h-ic::after {{content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--k); opacity: 0; animation: gelombang 2.4s ease-out .8s infinite;}}
+  border-radius: 16px; border: 1px solid {LINE}; background: {CARD}; box-shadow: 0 1px 2px rgba(15,23,42,.03); margin-bottom: 20px;}}
+.h-ic {{position: relative; width: 72px; height: 72px; border-radius: 16px; background: var(--km); display: flex; align-items: center; justify-content: center;}}
 .h-lb {{font-size: 13px; font-weight: 600; color: {MUT};}}
 .h-nl {{display: flex; align-items: baseline; gap: 10px; margin-top: 2px; flex-wrap: wrap;}}
 .h-nl b {{font-size: 52px; font-weight: 800; color: var(--k); letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: normal;}}
 .h-nl i {{font-style: normal; font-size: 15px; color: {MUT}; font-weight: 500;}}
-.h-st {{align-self: center; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #fff; background: var(--k); border-radius: 999px; padding: 5px 14px;}}
+.h-st {{align-self: center; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #fff; background: var(--k); border-radius: 8px; padding: 4px 10px;}}
 .h-ms {{font-size: 16px; font-weight: 600; color: {INK}; margin-top: 6px;}}
 .sk {{position: relative; display: flex; height: 12px; border-radius: 999px; overflow: visible;}}
 .sk-a {{background: {WARNA_KAT["Aman"]}; border-radius: 999px 0 0 999px; opacity: .85;}}
@@ -154,15 +150,19 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
 @keyframes muncul {{from {{opacity: 0;}} to {{opacity: 1;}}}}
 @keyframes tumbuh {{from {{transform: scaleY(0);}} to {{transform: scaleY(1);}}}}
 @keyframes pop {{0% {{opacity: 0; transform: scale(.4);}} 70% {{transform: scale(1.08);}} 100% {{opacity: 1; transform: none;}}}}
-@keyframes gelombang {{0% {{transform: scale(1); opacity: .55;}} 100% {{transform: scale(1.45); opacity: 0;}}}}
 @keyframes geser {{0% {{left: -30%; width: 30%;}} 60% {{left: 100%; width: 30%;}} 100% {{left: 100%; width: 30%;}}}}
 @keyframes kilau {{0% {{background-position: -500px 0;}} 100% {{background-position: 500px 0;}}}}
 @keyframes batang {{from {{transform: scaleY(0);}} to {{transform: scaleY(1);}}}}
+@keyframes garis {{from {{clip-path: inset(-12px 100% -12px -12px); opacity: .35;}} to {{clip-path: inset(-12px -12px -12px -12px); opacity: 1;}}}}
 .judul, .sub {{animation: naik .45s cubic-bezier(.22,.8,.24,1) both;}} .sub {{animation-delay: .05s;}}
 .hero, [class*="st-key-kartu"] {{animation: naik .5s cubic-bezier(.22,.8,.24,1) .1s both;}}
+.kpi {{animation: naik .45s cubic-bezier(.22,.8,.24,1) both;}}
+.kpi:nth-child(2) {{animation-delay: .06s;}} .kpi:nth-child(3) {{animation-delay: .12s;}}
 .hb {{transform-origin: bottom; animation: tumbuh .6s cubic-bezier(.22,.8,.24,1) both; animation-delay: calc(.35s + var(--i, 0) * 16ms);}}
 [data-testid="stPlotlyChart"] {{animation: muncul .35s ease .1s both;}}
 [data-testid="stPlotlyChart"] .barlayer .point path {{transform-box: fill-box; transform-origin: 50% 100%; animation: batang .6s cubic-bezier(.22,.8,.24,1) .3s both;}}
+.st-key-kartu_pvr [data-testid="stPlotlyChart"] .scatterlayer .trace:nth-child(1) {{animation: garis .85s cubic-bezier(.22,.8,.24,1) .12s both;}}
+.st-key-kartu_pvr [data-testid="stPlotlyChart"] .scatterlayer .trace:nth-child(2) {{animation: garis .9s cubic-bezier(.22,.8,.24,1) .28s both;}}
 
 /* ---------- notifikasi ---------- */
 @keyframes spot-masuk {{0% {{opacity: 0; transform: translateY(24px) scale(.92);}} 60% {{opacity: 1; transform: translateY(-3px) scale(1.01);}} 100% {{transform: none;}}}}
@@ -205,9 +205,9 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
 .tbl-pvr td {{padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: {INK}; white-space: nowrap;}}
 .tbl-pvr tr:last-child td {{border-bottom: 0;}}
 .tbl-pvr .num {{text-align: right; font-variant-numeric: tabular-nums;}}
-.pill {{display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;}}
-.pill-ok {{background: {MUDA_KAT["Aman"]}; color: {WARNA_KAT["Aman"]};}}
-.pill-no {{background: {MUDA_KAT["Bahaya"]}; color: {WARNA_KAT["Bahaya"]};}}
+.pill {{display: inline-block; font-size: 12px; font-weight: 600;}}
+.pill-ok {{background: transparent; color: {MUT}; font-weight: 500; padding: 0;}}
+.pill-no {{background: {MUDA_KAT["Bahaya"]}; color: {WARNA_KAT["Bahaya"]}; padding: 3px 8px; border-radius: 6px;}}
 .kat-tag {{font-size: 11.5px; font-weight: 600; margin-left: 6px; opacity: .85;}}
 .ms-list {{display: flex; flex-direction: column; gap: 10px; margin-top: 2px;}}
 .ms-row {{background: #f8fafc; border: 1px solid {LINE}; border-radius: 12px; padding: 13px 15px;}}
@@ -230,7 +230,7 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
 @media (max-width: 767.98px) {{
   .block-container {{padding: 16px 14px 1.5rem !important;}}
   .st-key-atas {{padding: 12px 14px; gap: 10px !important;}}
-  .st-key-atas [data-testid="stHorizontalBlock"] {{gap: 10px !important;}} .st-key-nbox {{justify-content: space-between !important;}}
+  .st-key-atas [data-testid="stHorizontalBlock"] {{gap: 10px !important;}} .st-key-nbox {{justify-content: space-between !important;}} .sep {{display: none;}}
   .judul {{font-size: 21px;}} .sub {{font-size: 13px; margin-bottom: 10px;}}
   .hero {{padding: 20px 18px; gap: 16px 16px;}} .h-ic {{width: 62px; height: 62px;}} .h-ic svg {{width: 28px; height: 28px;}}
   .h-nl b {{font-size: 40px;}} .h-ms {{font-size: 14.5px;}}
@@ -377,28 +377,29 @@ def jendela_jam(prof, n=4, kotor=True):
 # jam WIB yang berjalan tiap detik
 JAM_HTML = """<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html,body{margin:0;background:transparent;overflow:hidden;font-family:Inter,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.jam{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border:1px solid #e8ecf2;border-radius:999px;background:#fff;
-color:#64748b;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums;box-sizing:border-box;max-width:100%;overflow:hidden}
-.jam b{color:#0f172a;font-weight:600}.jam svg{flex:none}.t{width:6px;height:6px;border-radius:50%;background:#22c55e;flex:none;
-animation:d 2s infinite}@keyframes d{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
-.s{opacity:.45}</style></head><body>
-<div class="jam"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-<b id="j">--.--.--</b><span>WIB</span><span class="s">|</span><span id="h"></span><i class="t"></i></div>
+body{display:flex;justify-content:flex-end;align-items:center;height:30px}
+.jam{display:inline-flex;align-items:baseline;gap:6px;color:#64748b;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.jam b{color:#0f172a;font-weight:600}.jam .z{font-size:11.5px;font-weight:500}.jam .s{opacity:.4}</style></head><body>
+<div class="jam"><span id="h"></span><span class="s">·</span><b id="j">--.--.--</b><span class="z">WIB</span></div>
 <script>function f(){var d=new Date(),z={timeZone:'Asia/Jakarta'};
 document.getElementById('j').textContent=d.toLocaleTimeString('id-ID',Object.assign({hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false},z));
 document.getElementById('h').textContent=d.toLocaleDateString('id-ID',Object.assign({weekday:'long',day:'numeric',month:'long',year:'numeric'},z));}
 f();setInterval(f,1000);</script></body></html>"""
 
-st.session_state.setdefault("notif_on", True)
+if "notif_on" not in st.session_state:
+    st.session_state["notif_on"] = st.context.cookies.get("pm25_notif", "1") != "0"
 with st.container(key="atas"):
-    c_brand, c_jam, c_notif = st.columns([1.1, 1.2, 1.3], vertical_alignment="center")
+    c_brand, c_kanan = st.columns([1, 1.8], vertical_alignment="center")
     c_brand.markdown(f"<div class='brand'><img src='{LOGO}'><div>Pantau Udara Bandung<small>Kualitas udara Kota Bandung</small></div></div>", unsafe_allow_html=True)
-    with c_jam:
-        components.html(JAM_HTML, height=30)
-    # pengaturan peringatan
-    with c_notif, st.container(key="nbox", horizontal=True, horizontal_alignment="right", vertical_alignment="center"):
+    # pengaturan peringatan (tersimpan di cookie browser) + jam WIB di sisi kanan
+    with c_kanan, st.container(key="nbox", horizontal=True, horizontal_alignment="right", vertical_alignment="center"):
         notif_on = st.toggle("Peringatan udara kotor", key="notif_on")
-        uji_notif = st.button("Lihat contoh", key="notif_uji", type="tertiary")
+        st.markdown("<div class='sep'></div>", unsafe_allow_html=True)
+        cookie_js = (
+            f"<script>try{{window.parent.document.cookie='pm25_notif={'1' if notif_on else '0'};"
+            "path=/;max-age=31536000;SameSite=Lax';}catch(e){}</script>"
+        )
+        components.html(JAM_HTML.replace("</body>", cookie_js + "</body>"), width=285, height=30)
 
 # tampilan sementara saat data dimuat
 kerangka = None
@@ -593,7 +594,7 @@ with tab_utama:
 
 # ================= PREDIKSI VS REALITA =================
 with tab_pvr:
-    kepala("Prediksi vs Realita", "Perbandingan perkiraan harian model LSTM dengan kondisi udara yang benar-benar terjadi")
+    st.markdown("<div class='sub' style='margin:0 0 14px'>Perbandingan perkiraan harian dengan kondisi udara yang benar-benar terjadi</div>", unsafe_allow_html=True)
     opsi_rentang = ["30 hari terakhir", "90 hari terakhir"]
     rentang = st.segmented_control("Rentang waktu", opsi_rentang, default=opsi_rentang[0], label_visibility="collapsed")
     if not rentang:
@@ -610,7 +611,7 @@ with tab_pvr:
 
     st.markdown(f"""<div class='kpi-grid'>
       <div class='kpi'><small>Rata-rata selisih</small><b>{f1(mae_pvr)}<i>µg/m³</i></b>
-        <span>Rata-rata jarak prediksi terhadap realita</span></div>
+        <span>Selama {len(df_pvr)} hari terakhir</span></div>
       <div class='kpi'><small>Ketepatan status Aman/Bahaya</small><b>{f1(akurasi)}<i>%</i></b>
         <span>{int(tepat.sum())} dari {len(df_pvr)} hari berstatus sama</span></div>
       <div class='kpi'><small>Selisih terbesar</small><b>{f1(float(selisih.loc[idx_max]))}<i>µg/m³</i></b>
@@ -618,7 +619,7 @@ with tab_pvr:
     </div>""", unsafe_allow_html=True)
 
     with st.container(key="kartu_pvr"):
-        st.markdown(f"<div class='h2'>Grafik Perbandingan <span>{rentang} · µg/m³</span></div>", unsafe_allow_html=True)
+        st.markdown("<div class='h2'>Grafik Perbandingan <span>µg/m³</span></div>", unsafe_allow_html=True)
         fig_pvr = go.Figure()
         fig_pvr.add_trace(go.Scatter(
             x=df_pvr["tanggal"], y=df_pvr["aktual"], name="Realita",
@@ -627,7 +628,7 @@ with tab_pvr:
             hovertemplate="Realita: %{y:.1f} µg/m³<extra></extra>",
         ))
         fig_pvr.add_trace(go.Scatter(
-            x=df_pvr["tanggal"], y=df_pvr["prediksi"], name="Prediksi LSTM",
+            x=df_pvr["tanggal"], y=df_pvr["prediksi"], name="Prediksi",
             mode="lines+markers" if len(df_pvr) <= 35 else "lines",
             line=dict(color=BIRU, width=2.4, dash="dot"), marker=dict(size=5, color=BIRU),
             hovertemplate="Prediksi: %{y:.1f} µg/m³<extra></extra>",
@@ -646,10 +647,10 @@ with tab_pvr:
         )
         fig_pvr.update_xaxes(showgrid=False, tickformat="%d %b")
         fig_pvr.update_yaxes(gridcolor=GRID, zeroline=False, range=[0, ymax])
-        st.plotly_chart(fig_pvr, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_pvr, key=f"pvr_chart_{rentang}", use_container_width=True, config={"displayModeBar": False})
 
     with st.container(key="kartu_tabel"):
-        st.markdown(f"<div class='h2'>Rincian {len(df_pvr)} Hari Terakhir <span>terbaru di atas</span></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='h2'>Rincian {len(df_pvr)} Hari Terakhir</div>", unsafe_allow_html=True)
         ringkas = df_pvr.iloc[::-1]
         baris = []
         for _, r in ringkas.iterrows():
@@ -681,7 +682,6 @@ st.markdown(f"""<div class='kaki'><span class='live{'' if live_ok else ' off'}'>
 
 # ================= NOTIFIKASI PERINGATAN =================
 # muncul otomatis sekali per sesi bila prakiraan berstatus Bahaya
-otomatis = notif_on and k_status == "Bahaya" and not st.session_state.get("notif_sudah")
-if uji_notif or otomatis:
+if notif_on and k_status == "Bahaya" and not st.session_state.get("notif_sudah"):
     st.session_state["notif_sudah"] = True
     spotlight()
