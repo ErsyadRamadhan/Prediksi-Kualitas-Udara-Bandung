@@ -1,0 +1,11 @@
+[client]
+# sembunyikan menu pengembang
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# warna utama
+base = "light"
+primaryColor = "#2563eb"

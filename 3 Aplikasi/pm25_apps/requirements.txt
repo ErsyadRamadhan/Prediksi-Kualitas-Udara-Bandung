@@ -1,0 +1,11 @@
+streamlit>=1.40
+pandas
+numpy
+plotly>=5.24
+requests
+scipy
+statsmodels
+scikit-learn
+matplotlib
+tensorflow>=2.16
+notebook

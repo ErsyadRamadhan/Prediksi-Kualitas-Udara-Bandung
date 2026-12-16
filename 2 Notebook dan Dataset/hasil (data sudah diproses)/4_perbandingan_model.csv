@@ -1,0 +1,7 @@
+Model,MAE,RMSE,MAPE (%),Akurasi Aman/Bahaya (%)
+"ARIMA(3, 1, 1)",9.74,12.04,15.16,88.97
+Regresi linear (lag 1–7 + musim),9.93,12.28,14.61,89.73
+Naive (nilai kemarin),10.61,13.42,15.97,87.45
+"LSTM (lookback 14, rata-rata 3 model)",10.62,13.26,15.18,89.73
+Rata-rata 7 hari,11.62,14.03,18.06,86.31
+Nilai 7 hari lalu,15.17,18.69,23.53,80.61

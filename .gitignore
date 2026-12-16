@@ -1,0 +1,15 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS & Office temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
