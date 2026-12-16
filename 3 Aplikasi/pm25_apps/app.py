@@ -23,9 +23,6 @@ from praproses import bersihkan_per_jam, ke_harian
 warnings.filterwarnings("ignore")
 BASE = os.path.dirname(os.path.abspath(__file__))
 LAT, LON = -6.9175, 107.6191
-# tempat terkenal di sekitar titik pantau (koordinat dari OpenStreetMap)
-PATOKAN = [("Balai Kota", -6.91096, 107.61025, "1,2 km"), ("Gedung Sate", -6.90195, 107.61978, "1,7 km"),
-           ("Alun-Alun", -6.92129, 107.60715, "1,4 km")]
 BATAS_PP = 55   # baku mutu PM2.5 24 jam, PP 22/2021 Lampiran VII
 INFO = json.load(open(os.path.join(BASE, "model/info_model.json")))
 LOOKBACK = INFO["lookback"]
@@ -191,6 +188,40 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
 [data-testid="stDialog"] [data-testid="stHorizontalBlock"]:has(.st-key-spot_ok) {{flex-wrap: nowrap !important; gap: 10px !important;}}
 [data-testid="stDialog"] [data-testid="stHorizontalBlock"]:has(.st-key-spot_ok) > [data-testid="stColumn"] {{flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;}}
 
+/* ---------- tab dan prediksi vs realita ---------- */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {{gap: 6px; border-bottom: 1px solid {LINE}; margin-bottom: 20px;}}
+[data-testid="stTabs"] [data-baseweb="tab"] {{padding: 10px 16px; font-size: 14px; font-weight: 600; color: {MUT}; background: transparent; border-radius: 10px 10px 0 0;}}
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] {{color: {BIRU};}}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{background-color: {BIRU}; height: 2.5px; border-radius: 999px;}}
+.kpi-grid {{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 14px 0 20px;}}
+.kpi {{background: #fff; border: 1px solid {LINE}; border-radius: 16px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(15,23,42,.03);}}
+.kpi small {{display: block; font-size: 12.5px; font-weight: 600; color: {MUT};}}
+.kpi b {{display: block; font-size: 28px; font-weight: 800; color: {INK}; letter-spacing: -.02em; line-height: 1.2; margin-top: 4px;}}
+.kpi b i {{font-style: normal; font-size: 14px; font-weight: 500; color: {MUT}; margin-left: 4px;}}
+.kpi span {{display: block; font-size: 12px; color: {MUT}; margin-top: 4px;}}
+.tbl-wrap {{overflow: auto; max-height: 440px; margin-top: 6px;}}
+.tbl-pvr {{width: 100%; border-collapse: collapse; font-size: 13.5px;}}
+.tbl-pvr th {{position: sticky; top: 0; background: {CARD}; z-index: 1; text-align: left; font-size: 12px; font-weight: 600; color: {MUT}; padding: 10px 12px; border-bottom: 1px solid {LINE}; white-space: nowrap;}}
+.tbl-pvr td {{padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: {INK}; white-space: nowrap;}}
+.tbl-pvr tr:last-child td {{border-bottom: 0;}}
+.tbl-pvr .num {{text-align: right; font-variant-numeric: tabular-nums;}}
+.pill {{display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;}}
+.pill-ok {{background: {MUDA_KAT["Aman"]}; color: {WARNA_KAT["Aman"]};}}
+.pill-no {{background: {MUDA_KAT["Bahaya"]}; color: {WARNA_KAT["Bahaya"]};}}
+.kat-tag {{font-size: 11.5px; font-weight: 600; margin-left: 6px; opacity: .85;}}
+.ms-list {{display: flex; flex-direction: column; gap: 10px; margin-top: 2px;}}
+.ms-row {{background: #f8fafc; border: 1px solid {LINE}; border-radius: 12px; padding: 13px 15px;}}
+.ms-row.aktif {{background: #fff; border-color: {INK};}}
+.ms-top {{display: flex; justify-content: space-between; align-items: baseline; gap: 8px;}}
+.ms-top b {{font-size: 14px; font-weight: 700; color: {INK};}}
+.ms-top small {{font-size: 12px; color: {MUT}; font-weight: 500;}}
+.ms-now {{font-size: 11px; font-weight: 600; color: {INK};}}
+.ms-met {{display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 8px; flex-wrap: wrap;}}
+.ms-val {{font-size: 24px; font-weight: 800; color: {INK}; letter-spacing: -.02em; line-height: 1.1;}}
+.ms-val i {{font-style: normal; font-size: 12.5px; font-weight: 500; color: {MUT}; margin-left: 3px;}}
+.ms-sub {{font-size: 12px; color: {MUT};}}
+.ms-txt {{font-size: 12.5px; color: {MUT}; font-weight: 500;}}
+
 /* ---------- tampilan HP ---------- */
 @media (max-width: 900px) {{
   .hero {{grid-template-columns: auto minmax(0, 1fr);}} .h-skala {{grid-column: 1 / -1;}}
@@ -204,6 +235,7 @@ div[data-testid="stElementContainer"]:has(style) {{display: none;}}
   .hero {{padding: 20px 18px; gap: 16px 16px;}} .h-ic {{width: 62px; height: 62px;}} .h-ic svg {{width: 28px; height: 28px;}}
   .h-nl b {{font-size: 40px;}} .h-ms {{font-size: 14.5px;}}
   .saran {{gap: 12px;}} .sr {{padding: 13px;}} .sr i {{width: 40px; height: 40px;}} .sr b {{font-size: 14.5px;}}
+  .kpi-grid {{grid-template-columns: 1fr; gap: 10px;}} .kpi b {{font-size: 24px;}}
   [class*="st-key-kartu"] {{padding: 16px 14px 12px;}}
   [data-testid="stDialog"] > div {{width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; margin: 0 auto; max-height: calc(100dvh - 16px) !important;}}
   .spot .saran {{grid-template-columns: 1fr;}} .spot .sr {{padding: 10px; gap: 10px;}} .spot .sr i {{width: 34px; height: 34px;}}
@@ -245,6 +277,18 @@ def sebutan(t):
 
 def kategori(v):
     return "Aman" if v <= BATAS_PP else "Bahaya"
+
+
+def label_musim(t):
+    """Normal BMKG ZOM JABAR_20: kemarau 11 Mei s.d. 20 Oktober."""
+    bt = t.month * 100 + t.day
+    return "Kemarau" if 511 <= bt <= 1020 else "Hujan"
+
+
+def label_musim_idx(idx):
+    """Versi vektor untuk DatetimeIndex."""
+    bt = idx.month * 100 + idx.day
+    return np.where((bt >= 511) & (bt <= 1020), "Kemarau", "Hujan")
 
 
 # pesan singkat dan saran per status: (ikon, judul, isi)
@@ -297,6 +341,22 @@ def ramal_h1(harian):
     X = ((harian.values[-LOOKBACK:] - lo) / (hi - lo))[None, :, None]
     z = float(np.mean([m(X, training=False).numpy().ravel()[0] for m in muat_lstm()]))
     return z * (hi - lo) + lo
+
+
+@st.cache_data(show_spinner="Menghitung perbandingan prediksi...")
+def ramal_riwayat(harian, n_hari=30):
+    """Prediksi H+1 LSTM untuk n hari terakhir dibandingkan data aktual."""
+    lo, hi = INFO["min_train"], INFO["max_train"]
+    z = (harian.values - lo) / (hi - lo)
+    mulai = max(LOOKBACK, len(harian) - n_hari)
+    X = np.stack([z[i - LOOKBACK:i] for i in range(mulai, len(harian))])[..., None]
+    p = np.mean([m(X, training=False).numpy().ravel() for m in muat_lstm()], axis=0)
+    return pd.DataFrame({
+        "tanggal": harian.index[mulai:],
+        "aktual": harian.values[mulai:],
+        "prediksi": p * (hi - lo) + lo,
+    })
+
 
 
 def profil_jam(s_jam, sampai, hari=30):
@@ -367,6 +427,7 @@ if kerangka is not None:
 # prakiraan dan status
 tgl_p = terakhir + timedelta(days=1)          # hari setelah data terakhir
 kapan = (sebutan(tgl_p) or "besok").lower()   # "hari ini" atau "besok"
+musim_kini = label_musim(tgl_p)
 pred = ramal_h1(harian)
 k_status = kategori(pred)
 w, wm, wg = WARNA_KAT[k_status], MUDA_KAT[k_status], GARIS_KAT[k_status]
@@ -406,74 +467,211 @@ def kepala(judul, sub):
     st.markdown(f"<div class='judul'>{judul}</div><div class='sub'>{sub}</div><div style='height:12px'></div>", unsafe_allow_html=True)
 
 
+tab_utama, tab_pvr = st.tabs(["Prakiraan Hari Ini", "Prediksi vs Realita"])
+
 # ================= PRAKIRAAN =================
-kepala("Kualitas Udara Bandung", f"Perkiraan {kapan} · {tgl_id(tgl_p, hari=True)}")
+with tab_utama:
+    kepala("Kualitas Udara Bandung", f"Perkiraan {kapan} · {tgl_id(tgl_p, hari=True)} · Musim {musim_kini}")
 
-# kartu status dan skala
-maks = max(110, pred * 1.15)
-st.markdown(f"""<div class='hero'>
-  <div class='h-ic'>{ikon(IKON_STATUS, 38, w, 2.2)}</div>
-  <div><div class='h-lb'>Polusi udara {kapan}</div>
-    <div class='h-nl'><b>{f1(pred)}</b><i>µg/m³</i><span class='h-st'>{k_status.upper()}</span></div>
-    <div class='h-ms'>{PESAN[k_status]}</div></div>
-  <div class='h-skala'>
-    <div class='sk'><div class='sk-a' style='width:{BATAS_PP / maks * 100:.1f}%'></div><div class='sk-b'></div>
-      <div class='sk-m' style='left:{min(pred / maks, 1) * 100:.1f}%'></div></div>
-    <div class='sk-l'><span>Aman</span><span>batas aman <b>55</b></span><span>Bahaya</span></div></div>
-</div>""", unsafe_allow_html=True)
+    # kartu status dan skala
+    maks = max(110, pred * 1.15)
+    st.markdown(f"""<div class='hero'>
+      <div class='h-ic'>{ikon(IKON_STATUS, 38, w, 2.2)}</div>
+      <div><div class='h-lb'>Polusi udara {kapan}</div>
+        <div class='h-nl'><b>{f1(pred)}</b><i>µg/m³</i><span class='h-st'>{k_status.upper()}</span></div>
+        <div class='h-ms'>{PESAN[k_status]}</div></div>
+      <div class='h-skala'>
+        <div class='sk'><div class='sk-a' style='width:{BATAS_PP / maks * 100:.1f}%'></div><div class='sk-b'></div>
+          <div class='sk-m' style='left:{min(pred / maks, 1) * 100:.1f}%'></div></div>
+        <div class='sk-l'><span>Aman</span><span>batas aman <b>55</b></span><span>Bahaya</span></div></div>
+    </div>""", unsafe_allow_html=True)
 
-# saran bergambar
-st.markdown(f"<div class='kick'>Saran untuk {kapan}</div>{kotak_saran(k_status)}", unsafe_allow_html=True)
+    # saran bergambar
+    st.markdown(f"<div class='kick'>Saran untuk {kapan}</div>{kotak_saran(k_status)}", unsafe_allow_html=True)
 
-kiri, kanan = st.columns(2, gap="small")
-# jam rawan dan waktu terbaik
-with kiri, st.container(key="kartu_jam"):
-    mx = max(prof30.max(), 1)
-    batang = "".join(f"<div class='hb' title='{j:02d}.00 · {f1(v)} µg/m³' style='--i:{j};"
-                     f"background:{WARNA_KAT['Bahaya'] if v > BATAS_PP else '#cbd5e1'};height:{max(v / mx * 100, 3):.1f}%'></div>"
-                     for j, v in enumerate(prof30.values))
-    st.markdown(f"""<div class='h2'>Udara per Jam <span>rata-rata, WIB</span></div>
-      <div class='hrs'>{batang}</div><div class='hx'><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-      <div class='jw'><div style='background:{MUDA_KAT["Bahaya"]}'><small>Jangan keluar</small><b style='color:{WARNA_KAT["Bahaya"]}'>{jam_kotor} <i>WIB</i></b></div>
-        <div style='background:{MUDA_KAT["Aman"]}'><small>Enak keluar</small><b style='color:{WARNA_KAT["Aman"]}'>{jam_bersih} <i>WIB</i></b></div></div>""",
-                unsafe_allow_html=True)
+    kiri, kanan = st.columns(2, gap="small")
+    # jam rawan dan waktu terbaik
+    with kiri, st.container(key="kartu_jam"):
+        mx = max(prof30.max(), 1)
+        batang = "".join(f"<div class='hb' title='{j:02d}.00 · {f1(v)} µg/m³' style='--i:{j};"
+                         f"background:{WARNA_KAT['Bahaya'] if v > BATAS_PP else '#cbd5e1'};height:{max(v / mx * 100, 3):.1f}%'></div>"
+                         for j, v in enumerate(prof30.values))
+        st.markdown(f"""<div class='h2'>Udara per Jam <span>rata-rata, WIB</span></div>
+          <div class='hrs'>{batang}</div><div class='hx'><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+          <div class='jw'><div style='background:{MUDA_KAT["Bahaya"]}'><small>Jangan keluar</small><b style='color:{WARNA_KAT["Bahaya"]}'>{jam_kotor} <i>WIB</i></b></div>
+            <div style='background:{MUDA_KAT["Aman"]}'><small>Enak keluar</small><b style='color:{WARNA_KAT["Aman"]}'>{jam_bersih} <i>WIB</i></b></div></div>""",
+                    unsafe_allow_html=True)
 
-# 14 hari terakhir dan prakiraan
-with kanan, st.container(key="kartu_grafik"):
-    st.markdown("<div class='h2'>2 Minggu Terakhir <span>µg/m³</span></div>", unsafe_allow_html=True)
-    h = harian.iloc[-14:]
-    x = [f"{t.day} {BULAN[t.month - 1][:3]}" for t in h.index] + [kapan.capitalize()]
-    y = list(h.values) + [pred]
-    warna = [WARNA_KAT[kategori(v)] for v in y]
-    fig = go.Figure(go.Bar(x=x, y=y, marker=dict(color=warna, opacity=[.55] * len(h) + [1], cornerradius=5,
-                                                 pattern=dict(shape=[""] * len(h) + ["/"], fgcolor="#fff", size=6)),
-                           hovertemplate="%{x}: %{y:.1f} µg/m³<extra></extra>"))
-    fig.add_hline(y=BATAS_PP, line_dash="dash", line_color=INK, line_width=1)
-    fig.update_layout(height=232, margin=dict(l=4, r=4, t=6, b=4), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(family=f"{FONT}, -apple-system, Helvetica, Arial", color=MUT, size=11), showlegend=False, bargap=.25,
-                      hoverlabel=dict(bgcolor="#fff", font=dict(color=INK, family=FONT)))
-    fig.update_xaxes(showgrid=False, tickangle=0, tickvals=[x[1], x[5], x[9], x[-1]])
-    fig.update_yaxes(gridcolor=GRID, zeroline=False, range=[0, max(100, max(y) * 1.1)])
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    # 14 hari terakhir dan prakiraan
+    with kanan, st.container(key="kartu_grafik"):
+        st.markdown("<div class='h2'>2 Minggu Terakhir <span>µg/m³</span></div>", unsafe_allow_html=True)
+        h = harian.iloc[-14:]
+        x = [f"{t.day} {BULAN[t.month - 1][:3]}" for t in h.index] + [kapan.capitalize()]
+        y = list(h.values) + [pred]
+        warna = [WARNA_KAT[kategori(v)] for v in y]
+        fig = go.Figure(go.Bar(x=x, y=y, marker=dict(color=warna, opacity=[.55] * len(h) + [1], cornerradius=5,
+                                                     pattern=dict(shape=[""] * len(h) + ["/"], fgcolor="#fff", size=6)),
+                               hovertemplate="%{x}: %{y:.1f} µg/m³<extra></extra>"))
+        fig.add_hline(y=BATAS_PP, line_dash="dash", line_color=INK, line_width=1)
+        fig.update_layout(height=232, margin=dict(l=4, r=4, t=6, b=4), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                          font=dict(family=f"{FONT}, -apple-system, Helvetica, Arial", color=MUT, size=11), showlegend=False, bargap=.25,
+                          hoverlabel=dict(bgcolor="#fff", font=dict(color=INK, family=FONT)))
+        fig.update_xaxes(showgrid=False, tickangle=0, tickvals=[x[1], x[5], x[9], x[-1]])
+        fig.update_yaxes(gridcolor=GRID, zeroline=False, range=[0, max(100, max(y) * 1.1)])
+        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
-# lokasi titik pantau
-with st.container(key="kartu_lokasi"):
-    st.markdown("<div class='h2'>Lokasi Titik Pantau <span>Kota Bandung</span></div>", unsafe_allow_html=True)
-    teks, peta = st.columns([1, 2], gap="medium")
-    jarak = "".join(f"<div><span>{n}</span><b>{j}</b></div>" for n, _, _, j in PATOKAN)
-    teks.markdown(f"""<div class='lok-t'>Kebon Pisang, Kec. Sumur Bandung</div>
-      <div class='lok-s'>Pusat kota, dekat Balai Kota dan Gedung Sate</div>
-      <div class='lok-j'>{jarak}</div>
-      <div class='lok-n'>Nilai mewakili udara di sekitar titik ini.</div>""", unsafe_allow_html=True)
-    fp = go.Figure()
-    fp.add_trace(go.Scattermap(lat=[p[1] for p in PATOKAN], lon=[p[2] for p in PATOKAN], mode="markers+text",
-                               text=[p[0] for p in PATOKAN], textposition="top center", hoverinfo="text",
-                               marker=dict(size=10, color="#475569"), textfont=dict(size=12, color=INK)))
-    fp.add_trace(go.Scattermap(lat=[LAT], lon=[LON], mode="markers+text", text=["Titik pantau"], textposition="middle right",
-                               hoverinfo="text", marker=dict(size=20, color=w), textfont=dict(size=14, color=w, weight=700)))
-    fp.update_layout(map=dict(style="carto-positron", center=dict(lat=-6.9105, lon=107.6135), zoom=12.7),
-                     height=280, margin=dict(l=0, r=0, t=0, b=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)")
-    peta.plotly_chart(fp, use_container_width=True, config={"displayModeBar": False, "scrollZoom": False})
+    # pola musim Kota Bandung (BMKG ZOM JABAR_20)
+    with st.container(key="kartu_musim"):
+        st.markdown("<div class='h2'>Pola Bulanan &amp; Musim <span>rata-rata µg/m³ · BMKG</span></div>", unsafe_allow_html=True)
+        ms_arr = label_musim_idx(harian.index)
+        m_kiri, m_kanan = st.columns([1, 1.65], gap="medium")
+        rata_ms = {}
+        kotak_ms = []
+        for nm, per in [("Kemarau", "11 Mei–20 Okt"), ("Hujan", "21 Okt–10 Mei")]:
+            sub_m = harian.values[ms_arr == nm]
+            rata_m = float(np.mean(sub_m)) if len(sub_m) else 0.0
+            pct_b = float(np.mean(sub_m > BATAS_PP) * 100) if len(sub_m) else 0.0
+            rata_ms[nm] = rata_m
+            aktif = nm == musim_kini
+            col_val = WARNA_KAT["Bahaya"] if rata_m > BATAS_PP else INK
+            tag_now = "<span class='ms-now'>Saat ini</span>" if aktif else ""
+            kotak_ms.append(
+                f"<div class='ms-row{' aktif' if aktif else ''}'>"
+                f"<div class='ms-top'><div><b>{nm}</b> <small>· {per}</small></div>{tag_now}</div>"
+                f"<div class='ms-met'><div class='ms-val' style='color:{col_val}'>{f1(rata_m)}<i>µg/m³</i></div>"
+                f"<div class='ms-sub'>{f1(pct_b)}% hari Bahaya</div></div></div>"
+            )
+        jml_hari_id = f"{len(harian):,}".replace(",", ".")
+        beda_ms = abs(rata_ms["Kemarau"] - rata_ms["Hujan"])
+        arah_ms = "kemarau" if rata_ms["Kemarau"] >= rata_ms["Hujan"] else "hujan"
+        m_kiri.markdown(
+            f"<div class='ms-list'>{''.join(kotak_ms)}</div>"
+            f"<div class='lok-n'>Dari {jml_hari_id} hari data · musim {arah_ms} rata-rata {f1(beda_ms)} µg/m³ lebih tinggi.</div>",
+            unsafe_allow_html=True,
+        )
+        rata_bln = harian.groupby(harian.index.month).mean().reindex(range(1, 13))
+        x_bln = [b[:3] for b in BULAN]
+        ms_bln = ["Kemarau" if 5 <= m <= 10 else "Hujan" for m in range(1, 13)]
+        warna_bln = [WARNA_KAT["Bahaya"] if v > BATAS_PP else "#cbd5e1" for v in rata_bln.values]
+        ymax_bln = max(85, float(rata_bln.max()) * 1.2)
+        fm = go.Figure(go.Bar(
+            x=x_bln, y=rata_bln.values, customdata=ms_bln,
+            marker=dict(color=warna_bln, opacity=0.88, cornerradius=5),
+            hovertemplate="%{x} (%{customdata}): %{y:.1f} µg/m³<extra></extra>",
+        ))
+        fm.add_vrect(x0=3.5, x1=9.5, fillcolor="rgba(15,23,42,0.035)", line_width=0, layer="below")
+        fm.add_annotation(x=6.5, y=ymax_bln * 0.94, text="Kemarau", showarrow=False,
+                          font=dict(size=11, color=MUT, family=FONT))
+        fm.add_hline(y=BATAS_PP, line_dash="dash", line_color=INK, line_width=1)
+        fm.add_annotation(x=0.45, y=BATAS_PP, yshift=9, text="Batas aman 55", showarrow=False,
+                          xanchor="left", font=dict(size=10.5, color=MUT, family=FONT))
+        fm.update_layout(
+            height=228, margin=dict(l=4, r=4, t=10, b=4),
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family=f"{FONT}, -apple-system, Helvetica, Arial", color=MUT, size=11),
+            showlegend=False, bargap=.28,
+            hoverlabel=dict(bgcolor="#fff", font=dict(color=INK, family=FONT)),
+        )
+        fm.update_xaxes(showgrid=False)
+        fm.update_yaxes(gridcolor=GRID, zeroline=False, range=[0, ymax_bln])
+        m_kanan.plotly_chart(fm, use_container_width=True, config={"displayModeBar": False})
+
+    # lokasi titik pantau
+    with st.container(key="kartu_lokasi"):
+        st.markdown("<div class='h2'>Lokasi Titik Pantau <span>Kota Bandung</span></div>", unsafe_allow_html=True)
+        teks, peta = st.columns([1, 2], gap="medium")
+        teks.markdown("""<div class='lok-t'>Kebon Pisang, Kec. Sumur Bandung</div>
+          <div class='lok-s'>Pusat Kota Bandung</div>
+          <div class='lok-j'><div><span>Koordinat</span><b>-6,9175, 107,6191</b></div></div>
+          <div class='lok-n'>Nilai mewakili kualitas udara di sekitar wilayah ini.</div>""", unsafe_allow_html=True)
+        fp = go.Figure()
+        fp.add_trace(go.Scattermap(lat=[LAT], lon=[LON], mode="markers+text", text=["Titik pantau"], textposition="middle right",
+                                   hoverinfo="text", marker=dict(size=20, color=w), textfont=dict(size=14, color=w, weight=700)))
+        fp.update_layout(map=dict(style="carto-positron", center=dict(lat=LAT, lon=LON), zoom=13),
+                         height=280, margin=dict(l=0, r=0, t=0, b=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)")
+        peta.plotly_chart(fp, use_container_width=True, config={"displayModeBar": False, "scrollZoom": False})
+
+# ================= PREDIKSI VS REALITA =================
+with tab_pvr:
+    kepala("Prediksi vs Realita", "Perbandingan perkiraan harian model LSTM dengan kondisi udara yang benar-benar terjadi")
+    opsi_rentang = ["30 hari terakhir", "90 hari terakhir"]
+    rentang = st.segmented_control("Rentang waktu", opsi_rentang, default=opsi_rentang[0], label_visibility="collapsed")
+    if not rentang:
+        rentang = opsi_rentang[0]
+
+    df_pvr = ramal_riwayat(harian, 30 if rentang == opsi_rentang[0] else 90)
+
+    selisih = (df_pvr["prediksi"] - df_pvr["aktual"]).abs()
+    mae_pvr = float(selisih.mean())
+    tepat = (df_pvr["prediksi"] <= BATAS_PP) == (df_pvr["aktual"] <= BATAS_PP)
+    akurasi = float(tepat.mean() * 100)
+    idx_max = selisih.idxmax()
+    tgl_max = df_pvr.loc[idx_max, "tanggal"]
+
+    st.markdown(f"""<div class='kpi-grid'>
+      <div class='kpi'><small>Rata-rata selisih</small><b>{f1(mae_pvr)}<i>µg/m³</i></b>
+        <span>Rata-rata jarak prediksi terhadap realita</span></div>
+      <div class='kpi'><small>Ketepatan status Aman/Bahaya</small><b>{f1(akurasi)}<i>%</i></b>
+        <span>{int(tepat.sum())} dari {len(df_pvr)} hari berstatus sama</span></div>
+      <div class='kpi'><small>Selisih terbesar</small><b>{f1(float(selisih.loc[idx_max]))}<i>µg/m³</i></b>
+        <span>Terjadi pada {tgl_id(tgl_max, pendek=True)} {tgl_max.year}</span></div>
+    </div>""", unsafe_allow_html=True)
+
+    with st.container(key="kartu_pvr"):
+        st.markdown(f"<div class='h2'>Grafik Perbandingan <span>{rentang} · µg/m³</span></div>", unsafe_allow_html=True)
+        fig_pvr = go.Figure()
+        fig_pvr.add_trace(go.Scatter(
+            x=df_pvr["tanggal"], y=df_pvr["aktual"], name="Realita",
+            mode="lines+markers" if len(df_pvr) <= 35 else "lines",
+            line=dict(color=INK, width=2.4), marker=dict(size=5, color=INK),
+            hovertemplate="Realita: %{y:.1f} µg/m³<extra></extra>",
+        ))
+        fig_pvr.add_trace(go.Scatter(
+            x=df_pvr["tanggal"], y=df_pvr["prediksi"], name="Prediksi LSTM",
+            mode="lines+markers" if len(df_pvr) <= 35 else "lines",
+            line=dict(color=BIRU, width=2.4, dash="dot"), marker=dict(size=5, color=BIRU),
+            hovertemplate="Prediksi: %{y:.1f} µg/m³<extra></extra>",
+        ))
+        fig_pvr.add_hline(y=BATAS_PP, line_dash="dash", line_color=WARNA_KAT["Bahaya"], line_width=1.2,
+                          annotation_text="Batas aman 55", annotation_position="top right",
+                          annotation_font=dict(size=11, color=WARNA_KAT["Bahaya"]))
+        ymax = max(100, float(max(df_pvr["aktual"].max(), df_pvr["prediksi"].max())) * 1.12)
+        fig_pvr.update_layout(
+            height=300, margin=dict(l=6, r=8, t=12, b=6),
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family=f"{FONT}, -apple-system, Helvetica, Arial", color=MUT, size=11.5),
+            hovermode="x unified",
+            hoverlabel=dict(bgcolor="#fff", font=dict(color=INK, family=FONT)),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(size=12, color=INK)),
+        )
+        fig_pvr.update_xaxes(showgrid=False, tickformat="%d %b")
+        fig_pvr.update_yaxes(gridcolor=GRID, zeroline=False, range=[0, ymax])
+        st.plotly_chart(fig_pvr, use_container_width=True, config={"displayModeBar": False})
+
+    with st.container(key="kartu_tabel"):
+        st.markdown(f"<div class='h2'>Rincian {len(df_pvr)} Hari Terakhir <span>terbaru di atas</span></div>", unsafe_allow_html=True)
+        ringkas = df_pvr.iloc[::-1]
+        baris = []
+        for _, r in ringkas.iterrows():
+            kp, ka = kategori(r["prediksi"]), kategori(r["aktual"])
+            cocok = kp == ka
+            diff = abs(r["prediksi"] - r["aktual"])
+            ms = label_musim(r["tanggal"])
+            baris.append(
+                f"<tr><td>{tgl_id(r['tanggal'])}</td>"
+                f"<td><span class='ms-txt'>{ms}</span></td>"
+                f"<td class='num'><b>{f1(r['prediksi'])}</b><span class='kat-tag' style='color:{WARNA_KAT[kp]}'>{kp}</span></td>"
+                f"<td class='num'><b>{f1(r['aktual'])}</b><span class='kat-tag' style='color:{WARNA_KAT[ka]}'>{ka}</span></td>"
+                f"<td class='num'>{f1(diff)}</td>"
+                f"<td><span class='pill {'pill-ok' if cocok else 'pill-no'}'>{'Tepat' if cocok else 'Beda status'}</span></td></tr>"
+            )
+        st.markdown(
+            "<div class='tbl-wrap'><table class='tbl-pvr'>"
+            "<thead><tr><th>Tanggal</th><th>Musim</th><th class='num'>Prediksi (µg/m³)</th><th class='num'>Realita (µg/m³)</th>"
+            "<th class='num'>Selisih (µg/m³)</th><th>Ketepatan</th></tr></thead>"
+            f"<tbody>{''.join(baris)}</tbody></table></div>",
+            unsafe_allow_html=True,
+        )
 
 # sumber data
 st.markdown(f"""<div class='kaki'><span class='live{'' if live_ok else ' off'}'></span>
