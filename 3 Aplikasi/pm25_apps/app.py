@@ -294,10 +294,20 @@ def label_musim_idx(idx):
 # pesan singkat dan saran per status: (ikon, judul, isi)
 PESAN = {"Aman": "Udara cukup bersih, aman untuk keluar rumah.",
          "Bahaya": "Udara sedang kotor, sebaiknya di rumah saja."}
-SARAN = {"Aman": [("mask", "Masker", "Pakai di jalan raya"), ("walk", "Keluar rumah", "Boleh"),
-                  ("window", "Jendela", "Boleh dibuka"), ("heart", "Anak, lansia, sakit asma", "Siapkan obat")],
-         "Bahaya": [("mask", "Masker", "Wajib dipakai"), ("walk", "Keluar rumah", "Kalau perlu saja"),
-                    ("window", "Jendela", "Tutup dulu"), ("heart", "Anak, lansia, sakit asma", "Di rumah saja")]}
+SARAN = {
+    "Aman": [
+        ("mask", "Masker", "Pakai di jalan raya"),
+        ("walk", "Aktivitas luar", "Aman dilakukan"),
+        ("window", "Ventilasi", "Aman dibuka"),
+        ("heart", "Kelompok rentan", "Tetap siapkan obat"),
+    ],
+    "Bahaya": [
+        ("mask", "Masker", "Wajib saat di luar"),
+        ("walk", "Aktivitas luar", "Batasi di luar ruangan"),
+        ("window", "Ventilasi", "Tutup jendela"),
+        ("heart", "Kelompok rentan", "Tetap di dalam rumah"),
+    ],
+}
 
 
 def kotak_saran(k):
@@ -495,12 +505,12 @@ with tab_utama:
     with kiri, st.container(key="kartu_jam"):
         mx = max(prof30.max(), 1)
         batang = "".join(f"<div class='hb' title='{j:02d}.00 · {f1(v)} µg/m³' style='--i:{j};"
-                         f"background:{WARNA_KAT['Bahaya'] if v > BATAS_PP else '#cbd5e1'};height:{max(v / mx * 100, 3):.1f}%'></div>"
+                         f"background:{WARNA_KAT[kategori(v)]};opacity:{0.88 if v > BATAS_PP else 0.65};height:{max(v / mx * 100, 3):.1f}%'></div>"
                          for j, v in enumerate(prof30.values))
         st.markdown(f"""<div class='h2'>Udara per Jam <span>rata-rata, WIB</span></div>
           <div class='hrs'>{batang}</div><div class='hx'><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-          <div class='jw'><div style='background:{MUDA_KAT["Bahaya"]}'><small>Jangan keluar</small><b style='color:{WARNA_KAT["Bahaya"]}'>{jam_kotor} <i>WIB</i></b></div>
-            <div style='background:{MUDA_KAT["Aman"]}'><small>Enak keluar</small><b style='color:{WARNA_KAT["Aman"]}'>{jam_bersih} <i>WIB</i></b></div></div>""",
+          <div class='jw'><div style='background:{MUDA_KAT["Bahaya"]}'><small>Polusi tertinggi</small><b style='color:{WARNA_KAT["Bahaya"]}'>{jam_kotor} <i>WIB</i></b></div>
+            <div style='background:{MUDA_KAT["Aman"]}'><small>Udara terbersih</small><b style='color:{WARNA_KAT["Aman"]}'>{jam_bersih} <i>WIB</i></b></div></div>""",
                     unsafe_allow_html=True)
 
     # 14 hari terakhir dan prakiraan
@@ -544,11 +554,12 @@ with tab_utama:
         rata_bln = harian.groupby(harian.index.month).mean().reindex(range(1, 13))
         x_bln = [b[:3] for b in BULAN]
         ms_bln = ["Kemarau" if 5 <= m <= 10 else "Hujan" for m in range(1, 13)]
-        warna_bln = [WARNA_KAT["Bahaya"] if v > BATAS_PP else "#cbd5e1" for v in rata_bln.values]
+        warna_bln = [WARNA_KAT[kategori(v)] for v in rata_bln.values]
+        op_bln = [0.88 if v > BATAS_PP else 0.65 for v in rata_bln.values]
         ymax_bln = max(85, float(rata_bln.max()) * 1.2)
         fm = go.Figure(go.Bar(
             x=x_bln, y=rata_bln.values, customdata=ms_bln,
-            marker=dict(color=warna_bln, opacity=0.88, cornerradius=5),
+            marker=dict(color=warna_bln, opacity=op_bln, cornerradius=5),
             hovertemplate="%{x} (%{customdata}): %{y:.1f} µg/m³<extra></extra>",
         ))
         fm.add_vrect(x0=3.5, x1=9.5, fillcolor="rgba(15,23,42,0.035)", line_width=0, layer="below")
@@ -574,8 +585,7 @@ with tab_utama:
         teks, peta = st.columns([1, 2], gap="medium")
         teks.markdown("""<div class='lok-t'>Kebon Pisang, Kec. Sumur Bandung</div>
           <div class='lok-s'>Pusat Kota Bandung</div>
-          <div class='lok-j'><div><span>Koordinat</span><b>-6,9175, 107,6191</b></div></div>
-          <div class='lok-n'>Nilai mewakili kualitas udara di sekitar wilayah ini.</div>""", unsafe_allow_html=True)
+          <div class='lok-j'><div><span>Koordinat</span><b>-6,9175, 107,6191</b></div></div>""", unsafe_allow_html=True)
         fp = go.Figure()
         fp.add_trace(go.Scattermap(lat=[LAT], lon=[LON], mode="markers+text", text=["Titik pantau"], textposition="middle right",
                                    hoverinfo="text", marker=dict(size=20, color=w), textfont=dict(size=14, color=w, weight=700)))
