@@ -525,13 +525,11 @@ with tab_utama:
         st.markdown("<div class='h2'>Pola Bulanan &amp; Musim <span>rata-rata µg/m³ · BMKG</span></div>", unsafe_allow_html=True)
         ms_arr = label_musim_idx(harian.index)
         m_kiri, m_kanan = st.columns([1, 1.65], gap="medium")
-        rata_ms = {}
         kotak_ms = []
         for nm, per in [("Kemarau", "11 Mei–20 Okt"), ("Hujan", "21 Okt–10 Mei")]:
             sub_m = harian.values[ms_arr == nm]
             rata_m = float(np.mean(sub_m)) if len(sub_m) else 0.0
             pct_b = float(np.mean(sub_m > BATAS_PP) * 100) if len(sub_m) else 0.0
-            rata_ms[nm] = rata_m
             aktif = nm == musim_kini
             col_val = WARNA_KAT["Bahaya"] if rata_m > BATAS_PP else INK
             tag_now = "<span class='ms-now'>Saat ini</span>" if aktif else ""
@@ -541,14 +539,7 @@ with tab_utama:
                 f"<div class='ms-met'><div class='ms-val' style='color:{col_val}'>{f1(rata_m)}<i>µg/m³</i></div>"
                 f"<div class='ms-sub'>{f1(pct_b)}% hari Bahaya</div></div></div>"
             )
-        jml_hari_id = f"{len(harian):,}".replace(",", ".")
-        beda_ms = abs(rata_ms["Kemarau"] - rata_ms["Hujan"])
-        arah_ms = "kemarau" if rata_ms["Kemarau"] >= rata_ms["Hujan"] else "hujan"
-        m_kiri.markdown(
-            f"<div class='ms-list'>{''.join(kotak_ms)}</div>"
-            f"<div class='lok-n'>Dari {jml_hari_id} hari data · musim {arah_ms} rata-rata {f1(beda_ms)} µg/m³ lebih tinggi.</div>",
-            unsafe_allow_html=True,
-        )
+        m_kiri.markdown(f"<div class='ms-list'>{''.join(kotak_ms)}</div>", unsafe_allow_html=True)
         rata_bln = harian.groupby(harian.index.month).mean().reindex(range(1, 13))
         x_bln = [b[:3] for b in BULAN]
         ms_bln = ["Kemarau" if 5 <= m <= 10 else "Hujan" for m in range(1, 13)]
@@ -578,7 +569,7 @@ with tab_utama:
 
     # lokasi titik pantau
     with st.container(key="kartu_lokasi"):
-        st.markdown("<div class='h2'>Lokasi Titik Pantau <span>Kota Bandung</span></div>", unsafe_allow_html=True)
+        st.markdown("<div class='h2'>Lokasi Titik Pantau</div>", unsafe_allow_html=True)
         teks, peta = st.columns([1, 2], gap="medium")
         teks.markdown("""<div class='lok-t'>Kebon Pisang, Kec. Sumur Bandung</div>
           <div class='lok-s'>Pusat Kota Bandung</div>
@@ -589,7 +580,16 @@ with tab_utama:
                                    hoverinfo="text", marker=dict(size=20, color=w), textfont=dict(size=14, color=w, weight=700)))
         fp.update_layout(map=dict(style="carto-positron", center=dict(lat=LAT, lon=LON), zoom=13),
                          height=280, margin=dict(l=0, r=0, t=0, b=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)")
-        peta.plotly_chart(fp, use_container_width=True, config={"displayModeBar": False, "scrollZoom": False})
+        peta.plotly_chart(
+            fp,
+            use_container_width=True,
+            config={
+                "scrollZoom": True,
+                "displayModeBar": True,
+                "displaylogo": False,
+                "modeBarButtonsToRemove": ["lasso2d", "select2d", "toImage"],
+            },
+        )
 
 # ================= PREDIKSI VS REALITA =================
 with tab_pvr:
